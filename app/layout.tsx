@@ -48,6 +48,19 @@ export const metadata: Metadata = {
     "TypeScript",
     "Portfolio",
     "Gujrat Pakistan",
+    "Lahore Pakistan",
+    "Dubai",
+    "Riyadh Saudia Arabia",
+    "Abu Dhabi",
+    "Doha Qatar",
+    "Canada",
+    "Germany",
+    "Austria",
+    "EU",
+    "Europe",
+    "UK",
+    "United Kingdom",
+    "Remote",
   ],
   alternates: { canonical: "/" },
   category: "technology",
@@ -144,6 +157,12 @@ export default function RootLayout({
       className={`${jakarta.variable} ${jbmono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <meta
+          name="google-site-verification"
+          content="lNQNHzVnvDuyjzVcH1VhgjReHUvS6yw8DgC6bd3f87s"
+        />
+      </head>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"
