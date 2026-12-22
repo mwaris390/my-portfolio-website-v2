@@ -6,11 +6,13 @@ import Starfield from "./Starfield";
 import { CONTACT } from "@/lib/data";
 import { ArrowRight, Mail, Phone, LinkedIn, Globe, Pin ,Upwork} from "./Icons";
 import { Email } from "@/lib/email";
+import { notifyIsland } from "@/lib/island";
 
 type Status = { msg: string; kind: "" | "ok" | "err" };
 
 export default function Contact() {
   const [invalid, setInvalid] = useState<Record<string, boolean>>({});
+  const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>({ msg: "", kind: "" });
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -36,10 +38,23 @@ export default function Contact() {
       return;
     }
 
-    let response = await Email({ name, email, subject, message });
-
+    setSending(true);
+    setStatus({ msg: "", kind: "" });
+    let response: Status;
+    try {
+      response = await Email({ name, email, subject, message });
+    } catch {
+      // e.g. the visitor is offline
+      response = { msg: "Couldn't reach the server. Please try again.", kind: "err" };
+    }
+    setSending(false);
     setStatus(response);
-    form.reset();
+    if (response.kind === "ok") {
+      form.reset();
+      notifyIsland("Message sent");
+    } else {
+      notifyIsland("Message not sent", "err");
+    }
   }
 
   const clear = (field: string) =>
@@ -190,8 +205,8 @@ export default function Contact() {
                 onInput={() => clear("message")}
               />
             </label>
-            <button type="submit" className="btn btn-accent cf-submit">
-              Send message
+            <button type="submit" className="btn btn-accent cf-submit" disabled={sending}>
+              {sending ? "Sending…" : "Send message"}
               <ArrowRight />
             </button>
             <p

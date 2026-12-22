@@ -27,11 +27,12 @@ npm run start    # serve the production build
 app/
   layout.tsx       # SEO metadata, Open Graph/Twitter, JSON-LD Person schema, fonts
   page.tsx         # composes the sections
+  favicon.ico, icon.png, apple-icon.png  # memoji icons (picked up by Next automatically)
   globals.css      # Tailwind v4 import + design tokens + all component styles
   sitemap.ts       # /sitemap.xml
   robots.ts        # /robots.txt
 components/         # every component is a Client Component ("use client")
-  Nav, Hero, CodeCard, Marquee, About, TechStack,
+  Nav, Hero, Marquee, About, TechStack,
   Experience, Projects, Contact, Footer,
   Starfield, Reveal, ClientInit, Icons, TechIcon
 lib/
@@ -41,7 +42,7 @@ public/
   portrait.png         # replace with your photo (4:5)
   covers/*.png         # project cover placeholders — replace with screenshots
   og-image.png         # social share image (1200×630)
-  favicon.svg
+  memoji.png           # logo mark (nav + footer)
   Muhammad-Waris-Resume.pdf
 ```
 
@@ -52,6 +53,8 @@ groups, experience timeline, projects, and contact details. No need to touch the
 
 ## Notes / decisions
 
+- **Navbar** is a "dynamic island" (`components/Nav.tsx`). Any client component can show a short
+  message in it with `notifyIsland("Text")` from `lib/island.ts`.
 - **All components are CSR** (`"use client"`) as requested. Next.js still server-renders their
   initial HTML for first paint + SEO, then hydrates on the client.
 - **Performance (Lighthouse):** self-hosted fonts with `display: swap`, `next/image` with explicit

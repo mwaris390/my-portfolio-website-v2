@@ -1,5 +1,7 @@
 /* Central content/data for the portfolio — edit here to update the site. */
 
+export const RESUME = "/Muhammad-Waris-full-stack-Resume.pdf";
+
 export const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
@@ -9,13 +11,19 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  eyebrow: "Full Stack Software Developer",
-  leadHtml:
-    "I'm Muhammad Waris — a full stack developer building enterprise web & mobile platforms end to end. Over 3+ leading and developing systems such as HR, POS, ERP and AI products with React, Next.js, Node and React Native.",
-  stats: [
-    { value: "3+", label: "Years experience" },
+  status: "Available for work",
+  statusDetail: "Remote or relocation",
+  headline: [
+    { text: "I build " },
+    { text: "production-ready", className: "accent nowrap" },
+    { text: " software." },
+  ],
+  lead: (years: number) =>
+    `I'm Muhammad Waris, a full stack developer with ${years}+ years building HR, POS, ERP and AI products with React, Next.js, Node and React Native.`,
+  stats: (years: number) => [
+    { value: `${years}+`, label: "Years experience" },
     { value: "10K+", label: "Daily transactions handled" },
-    { value: "30+", label: "Technologies" },
+    { value: "1,000+", label: "Employees supported" },
   ],
 };
 
@@ -70,12 +78,45 @@ export const MARQUEE = [
   { name: "JWT", slug: "siJsonwebtokens" },
 ];
 
-export const ABOUT_LIST = [
-  { k: "Location", v: "Gujrat, Pakistan" },
-  { k: "Availability", v: "Remote / Relocate" },
-  { k: "Focus", v: "Full stack · Mobile · AI" },
-  { k: "Education", v: "BSc Software Engineering" },
-];
+export const ABOUT = {
+  intro: (years: number) =>
+    `I'm a full stack developer with ${years}+ years building the systems businesses run on every day, from HR and payroll to inventory and quality control. I take products from database to interface, and I've led development teams to ship them.`,
+  /* experience.md lists 19, plus a few older ones without notes. */
+  projects: { title: "Projects so far", value: "19+", note: "Web, mobile and AI products" },
+  clients: { title: "International clients", value: "4 countries", note: "Saudi Arabia, UAE, Germany and Ireland" },
+  education: {
+    title: "BSc Software Engineering",
+    value: "3.56 GPA",
+    note: "University of Gujrat, 3rd in final semester",
+  },
+  /* Taken from EXPERIENCE and PROJECTS below. */
+  industries: [
+    {
+      name: "Security",
+      built: "HR system for a Saudi security firm: attendance, duty deployment, payroll and geolocation for 1,000+ employees.",
+    },
+    {
+      name: "Canteens",
+      built: "Cashless POS for company canteens with employee wallets, barcode lookup and thermal receipts, handling 10,000+ transactions a day.",
+    },
+    {
+      name: "Food",
+      built: "Quality control system for a food manufacturer, with a workflow engine and dynamic forms, processing 10,000+ records a day.",
+    },
+    {
+      name: "Packaging",
+      built: "Modular ERP frontend covering HR, inventory, warehouse, production, QC and finance.",
+    },
+    {
+      name: "Healthcare",
+      built: "Clinic management for an eye clinic with 1,000+ patient records, and an AI assistant that recognises medicines from photos.",
+    },
+    {
+      name: "Timber",
+      built: "Production tracking app for iOS and Android covering 12 machining stations, cutting manual data entry by 80%.",
+    },
+  ],
+};
 
 export type TechGroup = { idx: string; title: string; items: { name: string; slug?: string }[] };
 
@@ -176,7 +217,7 @@ export const EXPERIENCE: Experience[] = [
         html: "Architected an <b>enterprise HR Management System</b> for a <b>Saudi</b> security firm — RBAC, attendance, duty deployment, payroll and geolocation. Supported <b>1,000+ employees</b> and cut manual inquiry time by <b>90%</b>.",
       },
       {
-        html: "Led development team of 2 for a high throughput <b>Inventory &amp; POS system</b> with barcode processing and thermal printing — handling <b>10,000+ daily transactions</b> and reducing distribution time by <b>80%</b>.",
+        html: "Led development team of 2 for a high throughput <b>canteen POS and inventory system</b> with employee wallets, barcode lookup and thermal printing — handling <b>10,000+ daily transactions</b> and reducing distribution time by <b>80%</b>.",
       },
       {
         html: "Led development team of 4 for a <b>Quality Control system</b> for food manufacturing (workflow engine + dynamic forms) processing <b>10,000+ records/day</b>, cutting report time and paper usage by <b>80–90%</b>.",
@@ -224,7 +265,7 @@ export const PROJECTS: Project[] = [
     title: "ClinicMS",
     tag: "Web App",
     cover: "/covers/clinic-logo.png",
-    desc: "A custom clinic management system for an eye clinic — RBAC + JWT auth, appointment scheduling and actionable patient insights. Managing 1,000+ patient records.",
+    desc: "A custom management system for an eye clinic with secure staff login, appointment booking, full eye test records and patient history. Managing 1,000+ patient records.",
     stack: ["Next.js", "Shadcn", "PostgreSQL"],
     href: "https://github.com/mwaris390/clinicms",
   },
@@ -240,7 +281,7 @@ export const PROJECTS: Project[] = [
     title: "CTI Tracker",
     tag: "Mobile",
     cover: "/covers/cti-logo.png",
-    desc: "An inventory management app for a timber warehouse that cut manual data entry by 80% for field teams, writing entries directly to Google Sheets. Shipped on iOS & Android.",
+    desc: "A production tracking app for a timber mill. Operators log output from 12 machining stations straight into Google Sheets, cutting manual data entry by 80%. Shipped on iOS & Android.",
     stack: ["Angular", "Ionic", "Google Sheets"],
     href: "https://github.com/mwaris390/cti-app",
   },

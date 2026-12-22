@@ -38,8 +38,8 @@ export async function Email({
   } catch (error){
     console.log(error)
     return {
-      msg: `Something went wrong while sending email.`,
-      kind: "ok",
+      msg: `Something went wrong while sending. Please try again or email me directly.`,
+      kind: "err",
     };
   }
 }

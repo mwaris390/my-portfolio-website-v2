@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { yearsOfExperience } from "@/lib/experience";
+
+/* Rebuild the page at most once a day so the years of experience stay current. */
+export const revalidate = 86400;
 
 /* Self-hosted, swap-optimized fonts (no render-blocking external requests). */
 const jakarta = Plus_Jakarta_Sans({
@@ -21,86 +25,85 @@ const jbmono = JetBrains_Mono({
 const SITE_URL = "https://waris.dev";
 const NAME = "Muhammad Waris";
 const ROLE = "Full Stack Developer";
-const DESCRIPTION =
-  "Muhammad Waris — Full-Stack Software Developer with 3+ years building enterprise web & mobile platforms (HR, POS, ERP and AI products) with React, Angular.js, Next.js, Node and React Native.";
+const description = () =>
+  `Muhammad Waris — Full-Stack Software Developer with ${yearsOfExperience()}+ years building enterprise web & mobile platforms (HR, POS, ERP and AI products) with React, Angular.js, Next.js, Node and React Native.`;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${NAME} — ${ROLE}`,
-    template: `%s · ${NAME}`,
-  },
-  description: DESCRIPTION,
-  applicationName: `${NAME} Portfolio`,
-  authors: [{ name: NAME, url: SITE_URL }],
-  creator: NAME,
-  publisher: NAME,
-  keywords: [
-    "Muhammad Waris",
-    "Full-Stack Developer",
-    "Software Engineer",
-    "React Developer",
-    "Next.js Developer",
-    "Node.js",
-    "React Native",
-    "Angular",
-    "Nest.js Developer",
-    "TypeScript",
-    "Portfolio",
-    "Gujrat Pakistan",
-    "Lahore Pakistan",
-    "Dubai",
-    "Riyadh Saudia Arabia",
-    "Abu Dhabi",
-    "Doha Qatar",
-    "Canada",
-    "Germany",
-    "Austria",
-    "EU",
-    "Europe",
-    "UK",
-    "United Kingdom",
-    "Remote",
-  ],
-  alternates: { canonical: "/" },
-  category: "technology",
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    siteName: `${NAME} — Portfolio`,
-    title: `${NAME} — ${ROLE}`,
-    description: DESCRIPTION,
-    locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${NAME} — ${ROLE}`,
-      },
+export function generateMetadata(): Metadata {
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: `${NAME} — ${ROLE}`,
+      template: `%s · ${NAME}`,
+    },
+    description: description(),
+    applicationName: `${NAME} Portfolio`,
+    authors: [{ name: NAME, url: SITE_URL }],
+    creator: NAME,
+    publisher: NAME,
+    keywords: [
+      "Muhammad Waris",
+      "Full-Stack Developer",
+      "Software Engineer",
+      "React Developer",
+      "Next.js Developer",
+      "Node.js",
+      "React Native",
+      "Angular",
+      "Nest.js Developer",
+      "TypeScript",
+      "Portfolio",
+      "Gujrat Pakistan",
+      "Lahore Pakistan",
+      "Dubai",
+      "Riyadh Saudia Arabia",
+      "Abu Dhabi",
+      "Doha Qatar",
+      "Canada",
+      "Germany",
+      "Austria",
+      "EU",
+      "Europe",
+      "UK",
+      "United Kingdom",
+      "Remote",
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${NAME} — ${ROLE}`,
-    description: DESCRIPTION,
-    images: ["/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    alternates: { canonical: "/" },
+    category: "technology",
+    openGraph: {
+      type: "website",
+      url: SITE_URL,
+      siteName: `${NAME} — Portfolio`,
+      title: `${NAME} — ${ROLE}`,
+      description: description(),
+      locale: "en_US",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${NAME} — ${ROLE}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${NAME} — ${ROLE}`,
+      description: description(),
+      images: ["/og-image.png"],
+    },
+    robots: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
-  },
-  icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-  },
-};
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0b0b0e",

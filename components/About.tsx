@@ -1,67 +1,61 @@
 "use client";
 
 import Image from "next/image";
+import Industries from "./Industries";
 import Reveal from "./Reveal";
-import { ABOUT_LIST } from "@/lib/data";
+import RollingNumber from "./RollingNumber";
+import { ABOUT } from "@/lib/data";
 
-export default function About() {
+export default function About({ years }: { years: number }) {
+  const { projects, clients, education } = ABOUT;
   return (
-    <section id="about" className="section bg-bg">
+    <section id="about" className="section about bg-bg">
       <div className="wrap">
-        <div className="about-grid">
-          <div className="about-copy">
-            <Reveal className="section-head" style={{ marginBottom: 28 }}>
-              <span className="eyebrow">
-                <span className="dot" /> About
-              </span>
-              <h2>
-                Building softwares
-                <br />
-                that move real
-                <br />
-                businesses.
-              </h2>
-            </Reveal>
-            <Reveal as="p" delay={1}>
-              I&apos;m a full stack developer with more than 3 years building
-              enterprise web and mobile applications in fast moving agile teams.
-              I own the whole arc — frontend architecture, backend services, API
-              design and database integration.
-            </Reveal>
-            <Reveal as="p" delay={1}>
-              I&apos;ve delivered scalable solutions across HR, manufacturing
-              and business management sectors using React, Next.js, Angular,
-              Node, Express, Prisma, Ionic and React Native. Based in Gujrat,
-              Pakistan, and happy to work remotely or relocate.
-            </Reveal>
-            <Reveal as="p" delay={1}>
-              Based in Gujrat, Pakistan, and happy to work remotely or relocate.
-            </Reveal>
-            <Reveal as="ul" delay={2} className="about-list">
-              {ABOUT_LIST.map((row) => (
-                <li key={row.k}>
-                  <span className="k">{row.k}</span>
-                  <span className="v">{row.v}</span>
-                </li>
-              ))}
-            </Reveal>
-          </div>
+        <Reveal className="section-head">
+          <span className="eyebrow">
+            <span className="dot" /> About
+          </span>
+          <h2>Building software that moves real businesses.</h2>
+        </Reveal>
 
-          <Reveal delay={2} className="about-visual">
-            <div className="about-photo">
-              <Image
-                src="/me.webp"
-                alt="Muhammad Waris"
-                width={720}
-                height={900}
-                priority={false}
-                sizes="(max-width: 800px) 90vw, 560px"
-              />
-            </div>
-            <div className="about-stat-card">
-              <b>10K+</b>
-              <span>Daily transactions handled</span>
-            </div>
+        <div className="bento">
+          <Reveal className="bento-card bento-photo">
+            <Image
+              src="/me.webp"
+              alt="Muhammad Waris"
+              width={720}
+              height={909}
+              sizes="(max-width: 560px) 90vw, (max-width: 920px) 45vw, 380px"
+            />
+          </Reveal>
+
+          <Reveal delay={1} className="bento-card bento-intro">
+            <p>{ABOUT.intro(years)}</p>
+          </Reveal>
+
+          <Reveal delay={2} className="bento-card bento-projects">
+            <h3>{projects.title}</h3>
+            <b className="bento-big">
+              <RollingNumber value={projects.value} />
+            </b>
+            <span className="bento-note">{projects.note}</span>
+          </Reveal>
+
+          <Reveal delay={3} className="bento-card bento-clients">
+            <h3>{clients.title}</h3>
+            <b className="bento-big">{clients.value}</b>
+            <span className="bento-note">{clients.note}</span>
+          </Reveal>
+
+          <Reveal delay={1} className="bento-card bento-edu">
+            <h3>{education.title}</h3>
+            <b className="bento-big">{education.value}</b>
+            <span className="bento-note">{education.note}</span>
+          </Reveal>
+
+          <Reveal delay={2} className="bento-card bento-ind">
+            <h3>Industries I&apos;ve built for</h3>
+            <Industries />
           </Reveal>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { NAV_LINKS } from "@/lib/data";
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
     <footer id='footer' className="footer">
       <div className="wrap">
         <a href="#home" className="brand">
-          <span className="brand-mark"><span>MW</span></span>
+          <span className="brand-mark"><Image src="/memoji.png" alt="" width={36} height={36} /></span>
           Muhammad&nbsp;Waris
         </a>
         <nav>

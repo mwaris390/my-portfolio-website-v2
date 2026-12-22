@@ -3,7 +3,7 @@
 import Reveal from "./Reveal";
 import { EXPERIENCE } from "@/lib/data";
 
-export default function Experience() {
+export default function Experience({ years }: { years: number }) {
   return (
     <section id="experience" className="section bg-bg">
       <div className="wrap">
@@ -11,7 +11,7 @@ export default function Experience() {
           <span className="eyebrow"><span className="dot" /> Experience</span>
           <h2>From intern to<br />full stack lead.</h2>
           <p>
-            More than two and a half years owning enterprise products end to end at Technoverse — backend
+            {years}+ years owning enterprise products end to end at Technoverse — backend
             architecture and APIs through to polished, production ready interfaces.
           </p>
         </Reveal>
