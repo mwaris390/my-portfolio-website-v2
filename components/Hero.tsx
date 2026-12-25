@@ -22,7 +22,8 @@ export default function Hero({ years }: { years: number }) {
               <b>{HERO.status}</b>
               <span className="detail">{HERO.statusDetail}</span>
             </Reveal>
-            <h1 aria-label={HERO.headline.map((p) => p.text).join("")}>
+            <h1 aria-label={`${HERO.name}. ${HERO.headline.map((p) => p.text).join("")}`}>
+              <span className="hero-name">{HERO.name}</span>
               <TypedText parts={HERO.headline} />
             </h1>
             <Reveal as="p" delay={2} className="lead">{HERO.lead(years)}</Reveal>
@@ -34,7 +35,7 @@ export default function Hero({ years }: { years: number }) {
               <a
                 href={RESUME}
                 download
-                className="btn btn-ghost"
+                className="btn btn-tint"
                 onClick={() => notifyIsland("Resume downloading")}
               >
                 Resume

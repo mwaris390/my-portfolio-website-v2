@@ -1,54 +1,45 @@
-"use client";
-
 import Reveal from "./Reveal";
 import { EXPERIENCE } from "@/lib/data";
+import { durationSince } from "@/lib/experience";
 
-export default function Experience({ years }: { years: number }) {
+export default function Experience() {
   return (
-    <section id="experience" className="section bg-bg">
+    <section id="experience" className="section section-fit bg-bg">
       <div className="wrap">
         <Reveal className="section-head">
           <span className="eyebrow"><span className="dot" /> Experience</span>
-          <h2>From intern to<br />full stack lead.</h2>
-          <p>
-            {years}+ years owning enterprise products end to end at Technoverse — backend
-            architecture and APIs through to polished, production ready interfaces.
-          </p>
+          <h2>Work experience.</h2>
         </Reveal>
-        <div className="timeline">
+
+        <ol className="tl">
           {EXPERIENCE.map((item) => (
-            <Reveal className="tl-item" key={item.role}>
+            <Reveal as="li" key={item.role} className={`tl-item${item.since ? " current" : ""}`}>
               <div className="tl-when">
-                {item.when}
-                {item.current && (
-                  <>
-                    <br />
-                    <span className="now">Current</span>
-                  </>
-                )}
+                <b>{item.when}</b>
+                <span>{item.since ? durationSince(item.since) : item.length}</span>
               </div>
               <div className="tl-body">
-                <div className="tl-role">{item.role}</div>
-                <div className="tl-company">{item.company}</div>
-                <p className="tl-desc">{item.desc}</p>
-                {item.points && (
-                  <ul className="tl-points">
-                    {item.points.map((p, i) => (
-                      <li key={i} dangerouslySetInnerHTML={{ __html: p.html }} />
+                <h3>{item.role}</h3>
+                <p className="tl-org">{item.org}</p>
+                {item.desc && <p className="tl-desc">{item.desc}</p>}
+                {item.work && (
+                  <ul className="tl-work">
+                    {item.work.map((w) => (
+                      <li key={w.name}>
+                        <b>{w.name}</b>
+                        <span className="tl-part">{w.part}</span>
+                        <span className="tl-result">
+                          {w.value && <b>{w.value}</b>} {w.label}
+                        </span>
+                      </li>
                     ))}
                   </ul>
                 )}
-                {item.tags && (
-                  <div className="tl-tags">
-                    {item.tags.map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
-                  </div>
-                )}
+                {item.also && <p className="tl-also">{item.also}</p>}
               </div>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

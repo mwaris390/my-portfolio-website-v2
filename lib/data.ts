@@ -1,25 +1,26 @@
-/* Central content/data for the portfolio — edit here to update the site. */
+/* Site copy, except projects (see projects.ts). Edit here to update the site. */
 
 export const RESUME = "/Muhammad-Waris-full-stack-Resume.pdf";
 
 export const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
   { href: "#tech", label: "Tech Stack" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
 ];
 
 export const HERO = {
-  status: "Available for work",
-  statusDetail: "Remote or relocation",
+  status: "Open to work",
+  statusDetail: "Full-time roles and freelance projects",
+  name: "Muhammad Waris, Full Stack Developer (Angular and React)",
   headline: [
-    { text: "I build " },
-    { text: "production-ready", className: "accent nowrap" },
-    { text: " software." },
+    { text: "I build software that businesses " },
+    { text: "use every day.", className: "accent nowrap" },
   ],
   lead: (years: number) =>
-    `I'm Muhammad Waris, a full stack developer with ${years}+ years building HR, POS, ERP and AI products with React, Next.js, Node and React Native.`,
+    `I'm Muhammad Waris, a full stack developer with ${years}+ years of experience in Angular and React. I build HR, POS and ERP systems, and mobile apps for iOS and Android.`,
   stats: (years: number) => [
     { value: `${years}+`, label: "Years experience" },
     { value: "10K+", label: "Daily transactions handled" },
@@ -32,7 +33,7 @@ export const MARQUEE = [
   // Frontend
   { name: "React.js", slug: "siReact" },
   { name: "Next.js", slug: "siNextdotjs" },
-  { name: "Angular.js", slug: "siAngular" },
+  { name: "Angular", slug: "siAngular" },
   { name: "TailwindCSS", slug: "siTailwindcss" },
   { name: "Shadcn", slug: "siShadcnui" },
   { name: "Material UI", slug: "siMui" },
@@ -79,9 +80,9 @@ export const MARQUEE = [
 ];
 
 export const ABOUT = {
-  intro: (years: number) =>
-    `I'm a full stack developer with ${years}+ years building the systems businesses run on every day, from HR and payroll to inventory and quality control. I take products from database to interface, and I've led development teams to ship them.`,
-  /* experience.md lists 19, plus a few older ones without notes. */
+  title: "I turn paperwork into working software.",
+  intro:
+    "I've worked on 19+ projects for companies in Saudi Arabia, the UAE, Germany, Ireland and Pakistan. I use Angular for large business systems, and React, Next.js and React Native for web and mobile products. I've led development teams and built core parts of systems that support 1,000+ employees and 10,000+ daily transactions.",
   projects: { title: "Projects so far", value: "19+", note: "Web, mobile and AI products" },
   clients: { title: "International clients", value: "4 countries", note: "Saudi Arabia, UAE, Germany and Ireland" },
   education: {
@@ -89,214 +90,216 @@ export const ABOUT = {
     value: "3.56 GPA",
     note: "University of Gujrat, 3rd in final semester",
   },
-  /* Taken from EXPERIENCE and PROJECTS below. */
+  /* Taken from EXPERIENCE below and projects.ts. */
   industries: [
     {
       name: "Security",
-      built: "HR system for a Saudi security firm: attendance, duty deployment, payroll and geolocation for 1,000+ employees.",
+      built: "HR system for a Saudi security company: attendance, duty planning, payroll and site locations for 1,000+ employees.",
     },
     {
       name: "Canteens",
-      built: "Cashless POS for company canteens with employee wallets, barcode lookup and thermal receipts, handling 10,000+ transactions a day.",
+      built: "Cashless POS for company canteens, with employee wallets, barcode lookup and printed receipts. It handles 10,000+ transactions a day.",
     },
     {
       name: "Food",
-      built: "Quality control system for a food manufacturer, with a workflow engine and dynamic forms, processing 10,000+ records a day.",
+      built: "Quality control system for a food manufacturer. It processes 10,000+ records a day and cut reporting time by 80%.",
     },
     {
       name: "Packaging",
-      built: "Modular ERP frontend covering HR, inventory, warehouse, production, QC and finance.",
+      built: "ERP for a packaging manufacturer, covering HR, stock, warehouses, production, quality control and finance.",
     },
     {
       name: "Healthcare",
-      built: "Clinic management for an eye clinic with 1,000+ patient records, and an AI assistant that recognises medicines from photos.",
+      built: "Clinic system for an eye clinic with 1,000+ patient records, and an AI assistant that recognises medicines from photos.",
     },
     {
       name: "Timber",
-      built: "Production tracking app for iOS and Android covering 12 machining stations, cutting manual data entry by 80%.",
+      built: "Production tracking app for iOS and Android. It covers 12 machining stations and cut manual data entry by 80%.",
     },
   ],
 };
 
-export type TechGroup = { idx: string; title: string; items: { name: string; slug?: string }[] };
+/* What clients can hire me for. `project` is a slug from projects.ts. */
+export const SERVICES = [
+  {
+    title: "Business systems",
+    text: "HR, POS, ERP, stock and reporting tools that replace paper and spreadsheets.",
+    project: "canteen-pos-system",
+    link: "See the canteen POS",
+  },
+  {
+    title: "Mobile apps",
+    text: "Apps for iOS and Android, for your staff or your customers. They can work without internet too.",
+    project: "machine-monitoring-app",
+    link: "See the offline app",
+  },
+  {
+    title: "Existing products",
+    text: "Already have a product? I can add new features, more languages or support for multiple companies.",
+    project: "ai-training-platform",
+    link: "See the training platform",
+  },
+  {
+    title: "AI features",
+    text: "Chat and photo recognition inside your app, so people get answers faster.",
+    project: "medicask-ai-medicine-assistant",
+    link: "See MedicAsk",
+  },
+];
 
-export const TECH_GROUPS: TechGroup[] = [
+/* `count` is the number of projects built with the tool.
+   Company projects are described by type, never by client name. */
+export type Tech = { name: string; slug?: string; count?: number; how: string; examples: string[] };
+export type TechTab = { id: string; title: string; blurb: string; items: Tech[] };
+
+export const TECH_TABS: TechTab[] = [
   {
-    idx: "01",
-    title: "Frontend",
+    id: "web",
+    title: "Web",
+    blurb: "Angular for large business systems, React and Next.js for fast web products.",
     items: [
-      { name: "React.js", slug: "siReact" },
-      { name: "Next.js", slug: "siNextdotjs" },
-      { name: "Angular.js", slug: "siAngular" },
-      { name: "TailwindCSS", slug: "siTailwindcss" },
-      { name: "Shadcn", slug: "siShadcnui" },
-      { name: "Material UI", slug: "siMui" },
-      { name: "Bootstrap", slug: "siBootstrap" },
-      { name: "Redux Toolkit", slug: "siRedux" },
-      { name: "Zustand" },
-      { name: "React Query", slug: "siReactquery" },
-      { name: "HTML", slug: "siHtml5" },
+      { name: "Angular", slug: "siAngular", count: 11, how: "Large business systems such as HR, ERP and POS, from version 14 to 22.", examples: ["Manufacturing ERP", "HR and payroll system", "Canteen POS"] },
+      { name: "React", slug: "siReact", count: 4, how: "Full web products, from staff training to clinic records and shop checkout.", examples: ["AI training platform", "WOC POS", "ClinicMS"] },
+      { name: "Next.js", slug: "siNextdotjs", count: 2, how: "Full stack web apps that load fast and are easy to find on Google.", examples: ["ClinicMS", "This website"] },
+      { name: "TypeScript", slug: "siTypescript", count: 15, how: "My default language across web, mobile and backend.", examples: ["Manufacturing ERP", "Field service platform", "WOC POS"] },
+      { name: "Tailwind CSS", slug: "siTailwindcss", count: 9, how: "Consistent, responsive interfaces that are quick to change.", examples: ["Manufacturing ERP", "AI training platform", "ClinicMS"] },
+      { name: "RxJS", slug: "siReactivex", count: 10, how: "Live data and state in large Angular and Ionic apps.", examples: ["Manufacturing ERP", "HR and payroll system", "Machine monitoring app"] },
     ],
   },
   {
-    idx: "02",
-    title: "Backend",
-    items: [
-      { name: "Node.js", slug: "siNodedotjs" },
-      { name: "Express.js", slug: "siExpress" },
-      { name: "Prisma", slug: "siPrisma" },
-      { name: "Nest.js", slug: "siNestjs" },
-    ],
-  },
-  {
-    idx: "03",
+    id: "mobile",
     title: "Mobile",
+    blurb: "Apps for field teams and customers, from one codebase.",
     items: [
-      { name: "React Native", slug: "siReact" },
-      { name: "Expo", slug: "siExpo" },
-      { name: "Ionic", slug: "siIonic" },
+      { name: "Ionic", slug: "siIonic", count: 5, how: "iOS and Android apps built with Angular.", examples: ["HR mobile app", "CTI Tracker", "Social voting app"] },
+      { name: "Capacitor", slug: "siCapacitor", count: 5, how: "Camera, location, storage and other native phone features.", examples: ["HR mobile app", "Machine monitoring app", "CTI Tracker"] },
+      { name: "React Native", slug: "siReact", count: 3, how: "iOS and Android apps built with React.", examples: ["Field service app", "MedicAsk", "Eolume"] },
+      { name: "Expo", slug: "siExpo", count: 3, how: "Building, testing and packaging React Native apps.", examples: ["Field service app", "MedicAsk", "Eolume"] },
     ],
   },
   {
-    idx: "04",
-    title: "Database",
+    id: "backend",
+    title: "Backend",
+    blurb: "APIs with secure sign-in, roles and business rules.",
     items: [
-      { name: "PostgreSQL", slug: "siPostgresql" },
-      { name: "MySQL", slug: "siMysql" },
-      { name: "SQLite", slug: "siSqlite" },
-      { name: "MongoDB", slug: "siMongodb" },
-      { name: "Firebase", slug: "siFirebase" },
-      { name: "Supabase", slug: "siSupabase" },
-      { name: "Prisma Postgres", slug: "siPrisma" },
-      { name: "NeonDB" },
+      { name: "NestJS", slug: "siNestjs", count: 2, how: "Structured APIs with roles, permissions and validation.", examples: ["Field service platform", "WOC POS"] },
+      { name: "Node.js", slug: "siNodedotjs", count: 2, how: "The runtime behind my TypeScript APIs.", examples: ["Field service platform", "WOC POS"] },
+      { name: "Python", slug: "siPython", count: 1, how: "Backend work on a multi-company training platform.", examples: ["AI training platform"] },
+      { name: "FastAPI", slug: "siFastapi", count: 1, how: "APIs that keep each company's data separate, with access checked on every request.", examples: ["AI training platform"] },
     ],
   },
   {
-    idx: "05",
-    title: "DevOps & Tools",
+    id: "data",
+    title: "Data & DevOps",
+    blurb: "Storing data safely and getting apps online.",
     items: [
-      { name: "Docker", slug: "siDocker" },
-      { name: "Git", slug: "siGit" },
-      { name: "Vercel", slug: "siVercel" },
-      { name: "Render", slug: "siRender" },
+      { name: "PostgreSQL", slug: "siPostgresql", count: 4, how: "My main database for business systems.", examples: ["AI training platform", "ClinicMS", "WOC POS"] },
+      { name: "Prisma", slug: "siPrisma", count: 3, how: "Typed database access and schema changes.", examples: ["Field service platform", "ClinicMS", "WOC POS"] },
+      { name: "Redis", slug: "siRedis", count: 1, how: "Fast permission checks with a database fallback.", examples: ["Field service platform"] },
+      { name: "SQLite", slug: "siSqlite", count: 1, how: "On-device storage, so technicians can work with no signal.", examples: ["Machine monitoring app"] },
+      { name: "Docker", slug: "siDocker", count: 1, how: "Packaging an app so it runs the same everywhere.", examples: ["AI training platform"] },
+      { name: "Vercel", slug: "siVercel", count: 2, how: "Hosting for Next.js apps.", examples: ["ClinicMS", "This website"] },
     ],
   },
   {
-    idx: "06",
-    title: "Others",
+    id: "ai",
+    title: "AI",
+    blurb: "AI features inside products, and AI tools that help me work faster.",
     items: [
-      { name: "JavaScript", slug: "siJavascript" },
-      { name: "TypeScript", slug: "siTypescript" },
-      { name: "Google APIs", slug: "siGoogle" },
-      { name: "AI Integration" },
-      { name: "Socket.io", slug: "siSocketdotio" },
-      { name: "JWT", slug: "siJsonwebtokens" },
+      { name: "Claude Code", slug: "siClaude", how: "Helps me build features and understand large codebases faster. I review all the code myself.", examples: ["Features", "Refactoring", "Codebase exploration"] },
+      { name: "ChatGPT Codex", slug: "siOpenai", how: "Helps with building, fixing bugs and writing documentation, with the same review.", examples: ["Implementation", "Debugging", "Documentation"] },
+      { name: "OpenRouter", slug: "genericRoute", count: 1, how: "Chat and photo recognition using two AI models.", examples: ["MedicAsk"] },
+      { name: "Claude API", slug: "siClaude", count: 1, how: "Extended an AI training platform with separate AI keys for each company.", examples: ["AI training platform"] },
     ],
   },
 ];
 
+export const TECH_ALSO: { name: string; slug: string }[] = [
+  { name: "JavaScript", slug: "siJavascript" },
+  { name: "NgRx", slug: "siNgrx" },
+  { name: "Zustand", slug: "genericLayers" },
+  { name: "Redux Toolkit", slug: "siRedux" },
+  { name: "React Query", slug: "siReactquery" },
+  { name: "shadcn/ui", slug: "siShadcnui" },
+  { name: "Material UI", slug: "siMui" },
+  { name: "Bootstrap", slug: "siBootstrap" },
+  { name: "Express", slug: "siExpress" },
+  { name: "Socket.io", slug: "siSocketdotio" },
+  { name: "JWT", slug: "siJsonwebtokens" },
+  { name: "Firebase", slug: "siFirebase" },
+  { name: "Supabase", slug: "siSupabase" },
+  { name: "MySQL", slug: "siMysql" },
+  { name: "MongoDB", slug: "siMongodb" },
+  { name: "NeonDB", slug: "genericDatabase" },
+  { name: "Google APIs", slug: "siGoogle" },
+  { name: "Git", slug: "siGit" },
+  { name: "Render", slug: "siRender" },
+];
+
+/* Newest first. Clients are described
+   by type and country only. `since` keeps the length of the current job up to date. */
 export type Experience = {
   when: string;
-  current?: boolean;
+  since?: { year: number; month: number };
+  length?: string;
   role: string;
-  company: string;
-  desc: string;
-  points?: { html: string }[];
-  tags?: string[];
+  org: string;
+  desc?: string;
+  work?: { name: string; part: string; value?: string; label: string }[];
+  also?: string;
 };
 
 export const EXPERIENCE: Experience[] = [
   {
-    when: "Oct 2023 — Present",
-    current: true,
+    when: "Oct 2023 – Present",
+    since: { year: 2023, month: 10 },
     role: "Full Stack Developer",
-    company: "Technoverse · Gujrat, Pakistan",
-    desc: "Design and ship enterprise web and mobile platforms end to end — backend services, data models, RBAC, APIs and pixel perfect frontends — across HR, manufacturing and business management domains.",
-    points: [
-      {
-        html: "Architected an <b>enterprise HR Management System</b> for a <b>Saudi</b> security firm — RBAC, attendance, duty deployment, payroll and geolocation. Supported <b>1,000+ employees</b> and cut manual inquiry time by <b>90%</b>.",
-      },
-      {
-        html: "Led development team of 2 for a high throughput <b>canteen POS and inventory system</b> with employee wallets, barcode lookup and thermal printing — handling <b>10,000+ daily transactions</b> and reducing distribution time by <b>80%</b>.",
-      },
-      {
-        html: "Led development team of 4 for a <b>Quality Control system</b> for food manufacturing (workflow engine + dynamic forms) processing <b>10,000+ records/day</b>, cutting report time and paper usage by <b>80–90%</b>.",
-      },
-      {
-        html: "Delivered a modular <b>ERP frontend</b> for a packaging manufacturer spanning HR, inventory, warehouse, production, QC and finance.",
-      },
+    org: "Technoverse · Gujrat, Pakistan",
+    desc: "I build web and mobile systems for HR, manufacturing, canteens and training.",
+    work: [
+      { name: "HR and payroll", part: "Built employee, attendance and payroll screens, and led the mobile app", value: "1,000+", label: "employees supported" },
+      { name: "Canteen POS", part: "Led development and built the counter, receipts and reports", value: "10,000+", label: "transactions a day" },
+      { name: "Quality control", part: "Led a team of 4 for a food manufacturer", value: "80%", label: "less reporting time" },
+      { name: "Manufacturing ERP", part: "Built HR, payroll and the form system used across the ERP", value: "80%", label: "less paper-based work" },
     ],
-    tags: [
-      "Next.js",
-      "Angular.js",
-      "Express.js",
-      "Nest.js",
-      "React Native",
-      "PostgreSQL",
-      "Prisma",
+    also: "Also worked on: AI training platform (Ireland), field service platform, HR and site attendance (UAE), social voting app (Germany) and an offline machine monitoring app.",
+  },
+  {
+    when: "Jan 2023 – Present",
+    since: { year: 2023, month: 1 },
+    role: "Freelance Developer",
+    org: "Web and mobile projects",
+    work: [
+      { name: "ClinicMS", part: "Appointments, eye tests and history for an eye clinic", value: "1,000+", label: "patient records" },
+      { name: "CTI Tracker", part: "Production tracking for a timber mill, on iOS and Android", value: "80%", label: "less manual data entry" },
+      { name: "WOC POS", part: "Checkout, prescription orders and stock for an eyewear shop", label: "Full stack web app" },
+      { name: "MedicAsk", part: "AI assistant that recognises medicines from a photo", label: "AI mobile app" },
+      { name: "Eolume", part: "17 animated screens for a calm wellbeing app", label: "App design and front end" },
     ],
   },
   {
-    when: "Jul 2023 — Sept 2023",
-    role: "Intern Software Engineer",
-    company: "Technoverse · Gujrat, Pakistan",
-    desc: "Collaborated with UI/UX and backend teams on frontend development and RESTful API design for high quality web applications. Delivered reliable, on time solutions — earning recognition from senior developers and a full time offer.",
-    tags: ["React", "REST APIs", "Frontend"],
+    when: "Jul 2023 – Sept 2023",
+    length: "3 months",
+    role: "Software Engineering Intern",
+    org: "Technoverse · Gujrat, Pakistan",
+    desc: "Worked with the design and backend teams on web screens and APIs, and was offered a full-time job at the end.",
   },
   {
-    when: "Sept 2019 — Sept 2023",
+    when: "Sept 2019 – Sept 2023",
+    length: "4 years",
     role: "BSc Software Engineering",
-    company: "University of Gujrat",
-    desc: "Graduated in Software Engineering — ranked 3rd in the final semester with a 3.56 GPA.",
-  },
-];
-
-export type Project = {
-  title: string;
-  tag: string;
-  cover: string;
-  desc: string;
-  stack: string[];
-  href: string;
-};
-
-export const PROJECTS: Project[] = [
-  {
-    title: "ClinicMS",
-    tag: "Web App",
-    cover: "/covers/clinic-logo.png",
-    desc: "A custom management system for an eye clinic with secure staff login, appointment booking, full eye test records and patient history. Managing 1,000+ patient records.",
-    stack: ["Next.js", "Shadcn", "PostgreSQL"],
-    href: "https://github.com/mwaris390/clinicms",
-  },
-  {
-    title: "MedicAsk",
-    tag: "AI · Mobile",
-    cover: "/covers/medicask-logo.png",
-    desc: "An AI powered healthcare assistant app with image based medicine recognition and conversational AI, using OpenRouter APIs and the device camera.",
-    stack: ["React Native", "Expo", "OpenRouter AI"],
-    href: "https://github.com/mwaris390/medicask",
-  },
-  {
-    title: "CTI Tracker",
-    tag: "Mobile",
-    cover: "/covers/cti-logo.png",
-    desc: "A production tracking app for a timber mill. Operators log output from 12 machining stations straight into Google Sheets, cutting manual data entry by 80%. Shipped on iOS & Android.",
-    stack: ["Angular", "Ionic", "Google Sheets"],
-    href: "https://github.com/mwaris390/cti-app",
+    org: "University of Gujrat",
+    desc: "Ranked 3rd in the final semester.",
   },
 ];
 
 export const CONTACT = {
   email: "m.waris390@gmail.com",
-  phone: "+92 342 4899609",
-  phoneHref: "+923424899609",
   linkedin: "https://linkedin.com/in/mwaris390/",
-  linkedinLabel: "in/mwaris390",
   github: "https://github.com/mwaris390",
-  website: "https://waris.dev",
-  websiteLabel: "waris.dev",
   upWork: "https://www.upwork.com/freelancers/~0151fd748f57b0dea9?viewMode=1",
+  title: "Have a role or a project in mind?",
+  text: "Send me a short email about what you need. I'm in Pakistan (GMT+5), work remotely, and I'm open to relocation.",
   location: "Gujrat, Pakistan · Remote",
 };
 

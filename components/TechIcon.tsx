@@ -2,7 +2,7 @@
 
 import { getIcon } from "@/lib/icons";
 
-/** Brand logo (chip variant) — colored by default, flips black on chip hover via CSS. */
+/** Brand logo (chip variant): brand colour by default, black on a selected tile via CSS. */
 export function TechIcon({ slug }: { slug?: string }) {
   const icon = getIcon(slug);
   if (!icon) return null;
@@ -12,8 +12,7 @@ export function TechIcon({ slug }: { slug?: string }) {
       viewBox="0 0 24 24"
       fill={`#${icon.hex}`}
       style={{ color: `#${icon.hex}` }}
-      role="img"
-      aria-label={icon.title}
+      aria-hidden="true"
     >
       <path d={icon.path} />
     </svg>

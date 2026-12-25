@@ -1,16 +1,77 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import Reveal from "./Reveal";
-import { PROJECTS, CONTACT } from "@/lib/data";
-import { ArrowUpRight } from "./Icons";
-import Contact from "./Contact";
+import { ArrowRight, ArrowUpRight } from "./Icons";
+import { CONTACT } from "@/lib/data";
+import type { ProjectCard } from "@/lib/projects";
+import { morphTo } from "@/lib/transition";
 
-export default function Projects() {
+const PER_ROW = 3;
+const GROUPS = [
+  { id: "company", title: "Company work" },
+  { id: "freelance", title: "Freelance work" },
+] as const;
+
+const toRows = (items: ProjectCard[]) =>
+  Array.from({ length: Math.ceil(items.length / PER_ROW) }, (_, r) =>
+    items.slice(r * PER_ROW, (r + 1) * PER_ROW),
+  );
+
+/** One row of the grid. One card is always wide: the pointed one, or `rest`. */
+function Row({ items, rest }: { items: ProjectCard[]; rest: number }) {
+  const router = useRouter();
+  const [pointed, setPointed] = useState<number | null>(null);
+
+  const open = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab or window
+    e.preventDefault();
+    morphTo(e.currentTarget, () => router.push(href));
+  };
+
+  return (
+    <Reveal className="pj-row" onPointerLeave={() => setPointed(null)}>
+      {items.map((p, i) => {
+        const href = `/projects/${p.slug}`;
+        return (
+          <Link
+            key={p.slug}
+            href={href}
+            className={`pj-card${(pointed ?? rest) === i ? " wide" : ""}`}
+            style={{ "--tint": p.tint, "--tone": p.tone } as CSSProperties}
+            onClick={(e) => open(e, href)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setPointed(i)}
+            onFocus={() => setPointed(i)}
+            onBlur={() => setPointed(null)}
+          >
+            <div className="pj-info">
+              <h4>{p.name}</h4>
+              <span className="pj-type">{p.type}</span>
+              <div className="pj-more">
+                <p>{p.line}</p>
+                <span className="pj-tools">{p.tools.slice(0, 3).join(" · ")}</span>
+                <span className="pj-open">
+                  Open case study <ArrowRight />
+                </span>
+              </div>
+            </div>
+            <p className="pj-stat">
+              <b>{p.highlight.value}</b> {p.highlight.label}
+            </p>
+          </Link>
+        );
+      })}
+    </Reveal>
+  );
+}
+
+export default function Projects({ projects }: { projects: ProjectCard[] }) {
   return (
     <section
       id="projects"
-      className="section"
+      className="section section-fit projects"
       style={{ background: "var(--bg-pure)" }}
     >
       <div className="wrap">
@@ -18,50 +79,24 @@ export default function Projects() {
           <span className="eyebrow">
             <span className="dot" /> Projects
           </span>
-          <h2>Things I&apos;ve Deployed.</h2>
-          <p>
-            Web and mobile Applications I&apos;ve designed and engineered end to
-            end.
-          </p>
+          <h2>Full stack projects.</h2>
+          <p>Web and mobile products built with Angular, React and Node.js. Open one to see the full story.</p>
         </Reveal>
-        <div className="proj-grid">
-          {PROJECTS.map((p, i) => (
-            <Reveal
-              as="article"
-              className="proj-card"
-              delay={(i % 3 || undefined) as 1 | 2 | undefined}
-              key={p.title}
-            >
-              <div className="proj-cover">
-                <span className="proj-tagpill">{p.tag}</span>
-                <Image
-                  src={p.cover}
-                  alt={`${p.title} cover`}
-                  width={880}
-                  height={605}
-                  sizes="(max-width: 620px) 90vw, (max-width: 920px) 45vw, 400px"
-                />
-              </div>
-              <div className="proj-body">
-                <h3>{p.title}</h3>
-                <p>{p.desc}</p>
-                <div className="proj-stack">
-                  {p.stack.map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
-                </div>
-                <a href={p.href} target="_blank" className="proj-link">
-                  View project <ArrowUpRight />
-                </a>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-      <div className="flex justify-center">
-        <a href={CONTACT.github} target="_blank" className="mt-12 btn btn-dark">
-          View More Projects
-        </a>
+        {GROUPS.map((g) => (
+          <div className="pj-group" key={g.id}>
+            <h3>{g.title}</h3>
+            <div className="pj-grid">
+              {toRows(projects.filter((p) => p.group === g.id)).map((items, r) => (
+                <Row key={r} items={items} rest={r % 2 ? items.length - 1 : 0} />
+              ))}
+            </div>
+          </div>
+        ))}
+        <Reveal className="pj-github">
+          <a href={CONTACT.github} target="_blank" rel="noopener">
+            More on GitHub <ArrowUpRight />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

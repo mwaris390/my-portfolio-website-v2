@@ -6,16 +6,16 @@ import Reveal from "./Reveal";
 import RollingNumber from "./RollingNumber";
 import { ABOUT } from "@/lib/data";
 
-export default function About({ years }: { years: number }) {
+export default function About() {
   const { projects, clients, education } = ABOUT;
   return (
-    <section id="about" className="section about bg-bg">
+    <section id="about" className="section section-fit about bg-bg">
       <div className="wrap">
         <Reveal className="section-head">
           <span className="eyebrow">
             <span className="dot" /> About
           </span>
-          <h2>Building software that moves real businesses.</h2>
+          <h2>{ABOUT.title}</h2>
         </Reveal>
 
         <div className="bento">
@@ -30,7 +30,7 @@ export default function About({ years }: { years: number }) {
           </Reveal>
 
           <Reveal delay={1} className="bento-card bento-intro">
-            <p>{ABOUT.intro(years)}</p>
+            <p>{ABOUT.intro}</p>
           </Reveal>
 
           <Reveal delay={2} className="bento-card bento-projects">

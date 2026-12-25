@@ -25,71 +25,36 @@ const jbmono = JetBrains_Mono({
 const SITE_URL = "https://waris.dev";
 const NAME = "Muhammad Waris";
 const ROLE = "Full Stack Developer";
+const TITLE = `${NAME} | ${ROLE} (Angular and React)`;
 const description = () =>
-  `Muhammad Waris — Full-Stack Software Developer with ${yearsOfExperience()}+ years building enterprise web & mobile platforms (HR, POS, ERP and AI products) with React, Angular.js, Next.js, Node and React Native.`;
+  `Full stack developer with ${yearsOfExperience()}+ years of experience building HR, POS and ERP systems and mobile apps with Angular, React, Next.js and Node.js.`;
 
 export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${NAME} — ${ROLE}`,
-      template: `%s · ${NAME}`,
+      default: TITLE,
+      template: `%s | ${NAME}`,
     },
     description: description(),
-    applicationName: `${NAME} Portfolio`,
+    applicationName: NAME,
     authors: [{ name: NAME, url: SITE_URL }],
     creator: NAME,
     publisher: NAME,
-    keywords: [
-      "Muhammad Waris",
-      "Full-Stack Developer",
-      "Software Engineer",
-      "React Developer",
-      "Next.js Developer",
-      "Node.js",
-      "React Native",
-      "Angular",
-      "Nest.js Developer",
-      "TypeScript",
-      "Portfolio",
-      "Gujrat Pakistan",
-      "Lahore Pakistan",
-      "Dubai",
-      "Riyadh Saudia Arabia",
-      "Abu Dhabi",
-      "Doha Qatar",
-      "Canada",
-      "Germany",
-      "Austria",
-      "EU",
-      "Europe",
-      "UK",
-      "United Kingdom",
-      "Remote",
-    ],
     alternates: { canonical: "/" },
     category: "technology",
     openGraph: {
       type: "website",
       url: SITE_URL,
-      siteName: `${NAME} — Portfolio`,
-      title: `${NAME} — ${ROLE}`,
+      siteName: NAME,
+      title: TITLE,
       description: description(),
       locale: "en_US",
-      images: [
-        {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: `${NAME} — ${ROLE}`,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${NAME} — ${ROLE}`,
+      title: TITLE,
       description: description(),
-      images: ["/og-image.png"],
     },
     robots: {
       index: true,
@@ -115,12 +80,12 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: NAME,
   jobTitle: ROLE,
   url: SITE_URL,
   email: "mailto:m.waris390@gmail.com",
-  telephone: "+92-342-4899609",
-  image: `${SITE_URL}/og-image.png`,
+  image: `${SITE_URL}/me.webp`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Gujrat",
@@ -133,14 +98,15 @@ const jsonLd = {
   sameAs: [
     "https://github.com/mwaris390",
     "https://linkedin.com/in/mwaris390/",
-    "https://waris.dev",
+    "https://www.upwork.com/freelancers/~0151fd748f57b0dea9",
   ],
   knowsAbout: [
+    "Angular",
     "React",
     "Next.js",
     "Node.js",
-    "Angular.js",
-    "Nest.js",
+    "NestJS",
+    "Ionic",
     "React Native",
     "TypeScript",
     "PostgreSQL",

@@ -33,15 +33,16 @@ app/
   robots.ts        # /robots.txt
 components/         # every component is a Client Component ("use client")
   Nav, Hero, Marquee, About, TechStack,
-  Experience, Projects, Contact, Footer,
+  Experience, Projects, Device, Contact (with the site footer),
   Starfield, Reveal, ClientInit, Icons, TechIcon
 lib/
-  data.ts          # ALL editable content (hero copy, tech stack, experience, projects, contact)
+  data.ts          # editable content (hero, about, services, tech stack, experience, contact)
+  projects.ts      # all project cards and case studies
+  og.tsx           # social share image, used by the opengraph-image files
   icons.ts         # simple-icons resolver
 public/
   portrait.png         # replace with your photo (4:5)
-  covers/*.png         # project cover placeholders — replace with screenshots
-  og-image.png         # social share image (1200×630)
+  projects/             # project screenshots go here (paths are listed under `shots` in lib/projects.ts)
   memoji.png           # logo mark (nav + footer)
   Muhammad-Waris-Resume.pdf
 ```
@@ -49,7 +50,7 @@ public/
 ## Editing content
 
 Everything you'd normally change lives in **`lib/data.ts`** — hero text & stats, the tech-stack
-groups, experience timeline, projects, and contact details. No need to touch the components.
+tabs, experience timeline and contact details. Projects live in **`lib/projects.ts`**. No need to touch the components.
 
 ## Notes / decisions
 
