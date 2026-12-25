@@ -2,9 +2,10 @@
    /projects/<slug>, strongest first within its group.
    - Company work uses neutral project names.
    - Freelance work can use real names.
-   - highlight: the main number, shown on the card and on the project page.
-   - shots: files in /public, shown on the project page. The first is the cover;
-     phones also use the second. Leave empty for confidential projects. */
+   - shots: files in /public. The first is the cover; phones also use the second.
+     Leave empty for confidential projects.
+   - highlight: the main number, shown on the project page, and on the card when
+     there are no shots. */
 export type Shot = { src: string; alt: string };
 
 export type Project = {
@@ -29,7 +30,7 @@ export type Project = {
 /** The part of a project the home page cards need. */
 export type ProjectCard = Pick<
   Project,
-  "slug" | "group" | "name" | "type" | "line" | "tools" | "tint" | "tone" | "highlight"
+  "slug" | "group" | "name" | "type" | "line" | "tools" | "device" | "tint" | "tone" | "highlight" | "shots"
 >;
 
 export const PROJECTS: Project[] = [
@@ -625,7 +626,7 @@ export const PROJECTS: Project[] = [
 ];
 
 export const PROJECT_CARDS: ProjectCard[] = PROJECTS.map(
-  ({ slug, group, name, type, line, tools, tint, tone, highlight }) => ({
-    slug, group, name, type, line, tools, tint, tone, highlight,
+  ({ slug, group, name, type, line, tools, device, tint, tone, highlight, shots }) => ({
+    slug, group, name, type, line, tools, device, tint, tone, highlight, shots: shots.slice(0, 2),
   }),
 );

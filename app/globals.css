@@ -1829,6 +1829,70 @@ h3 {
             transform 0.4s 0.2s var(--ease);
     }
 }
+/* screenshots on the cards */
+.pj-device {
+    position: absolute;
+    top: 0;
+}
+.pj-phone .pj-device {
+    right: 20px;
+    width: 122px;
+    transform: translateY(30px);
+}
+.pj-phone .pj-second {
+    display: none;
+}
+.pj-laptop .pj-device {
+    left: 60%;
+    width: 300px;
+    transform: translateY(36px);
+}
+@media (max-width: 360px) {
+    .pj-phone .pj-device {
+        right: 14px;
+        width: 88px;
+    }
+    .pj-laptop .pj-device {
+        left: 66%;
+    }
+}
+@media (min-width: 921px) {
+    .pj-device {
+        transition:
+            transform 0.55s var(--ease),
+            opacity 0.3s;
+    }
+    .pj-phone .pj-device {
+        right: 24px;
+        width: 148px;
+        transform: translateY(96px);
+        z-index: 2;
+    }
+    .pj-phone.wide .pj-device {
+        transform: translateY(30px);
+    }
+    .pj-laptop .pj-device {
+        left: 0;
+        width: 380px;
+        transform: translate(24px, 104px);
+    }
+    .pj-laptop.wide .pj-device {
+        transform: translate(268px, 48px);
+    }
+}
+/* the second phone needs room beside the text */
+@media (min-width: 1141px) {
+    .pj-phone .pj-second {
+        display: block;
+        opacity: 0;
+        transform: translate(0, 120px);
+        z-index: 1;
+    }
+    .pj-phone.wide .pj-second {
+        opacity: 1;
+        transform: translate(-112px, 62px) rotate(-5deg);
+    }
+}
 /* the main result in large text */
 .pj-stat {
     position: absolute;

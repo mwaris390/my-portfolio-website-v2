@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type CSSProperties, type MouseEvent } from "react";
 import Reveal from "./Reveal";
+import Device from "./Device";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 import { CONTACT } from "@/lib/data";
 import type { ProjectCard } from "@/lib/projects";
@@ -39,7 +40,7 @@ function Row({ items, rest }: { items: ProjectCard[]; rest: number }) {
           <Link
             key={p.slug}
             href={href}
-            className={`pj-card${(pointed ?? rest) === i ? " wide" : ""}`}
+            className={`pj-card pj-${p.shots.length ? p.device : "result"}${(pointed ?? rest) === i ? " wide" : ""}`}
             style={{ "--tint": p.tint, "--tone": p.tone } as CSSProperties}
             onClick={(e) => open(e, href)}
             onPointerEnter={(e) => e.pointerType === "mouse" && setPointed(i)}
@@ -57,9 +58,17 @@ function Row({ items, rest }: { items: ProjectCard[]; rest: number }) {
                 </span>
               </div>
             </div>
-            <p className="pj-stat">
-              <b>{p.highlight.value}</b> {p.highlight.label}
-            </p>
+            {p.shots.length > 0 ? (
+              p.shots
+                .slice(0, p.device === "phone" ? 2 : 1)
+                .map((s, n) => (
+                  <Device key={s.src} kind={p.device} shot={s.src} alt="" className={`pj-device${n ? " pj-second" : ""}`} />
+                ))
+            ) : (
+              <p className="pj-stat">
+                <b>{p.highlight.value}</b> {p.highlight.label}
+              </p>
+            )}
           </Link>
         );
       })}
